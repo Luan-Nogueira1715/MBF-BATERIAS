@@ -28,6 +28,7 @@
     <symbol id="i-van" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V6h11l5 5h2v6h-2"/><path d="M14 6v5h5"/><path d="M9 17h6"/><path d="M3 17h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
     <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
@@ -213,12 +214,12 @@
       </div>
       <div class="steps">
         <div class="step"><span class="n">PASSO 1</span><h3>Toque no WhatsApp</h3><p>A conversa já abre com uma mensagem pronta pedindo a bateria.</p></div>
-        <div class="step"><span class="n">PASSO 2</span><h3>Envie sua localização</h3><p>Compartilhe onde você está direto pelo WhatsApp.</p></div>
+        <div class="step"><span class="n">PASSO 2</span><h3>Envie sua localização</h3><p>Com um toque, o site coloca o link do mapa com o seu ponto na mensagem. Se preferir, envie pelo próprio WhatsApp.</p></div>
         <div class="step"><span class="n">PASSO 3</span><h3>Receba no local</h3><p>Nossa equipe vai direto ao ponto, sem erro de endereço.</p></div>
       </div>
       <div class="steps-note">
         <p>Ideal para quem está com o carro parado na rua: menos tempo esperando e atendimento mais rápido.</p>
-        <a class="btn btn-y js-wa" data-msg="local" href="#" target="_blank" rel="noopener">Pedir bateria agora <svg><use href="#i-chat"/></svg></a>
+        <button type="button" class="btn btn-y js-order">Pedir bateria agora <svg><use href="#i-chat"/></svg></button>
       </div>
     </div>
   </section>
@@ -265,7 +266,32 @@
   </div>
 </footer>
 
-<a class="fab js-wa" data-msg="local" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-chat"/></svg></a>
+<button type="button" class="fab js-order" aria-label="Pedir bateria pelo WhatsApp"><svg><use href="#i-chat"/></svg></button>
+
+<div class="order" id="order" hidden>
+  <div class="order-backdrop" data-close></div>
+  <div class="order-box" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <button type="button" class="order-x" data-close aria-label="Fechar">×</button>
+    <p class="eyebrow">MBF Baterias · A energia que move</p>
+    <h3 id="order-title">Pedir bateria</h3>
+    <p class="order-lead">Envie sua localização e nossa equipe vai direto até você. A conversa abre no WhatsApp com tudo preenchido.</p>
+    <div class="order-fields">
+      <label for="order-veiculo">Tipo de veículo</label>
+      <select id="order-veiculo">
+        <option value="">Selecione (opcional)</option>
+        <option>Carro</option><option>Moto</option><option>Utilitário</option><option>Caminhão</option><option>Outro</option>
+      </select>
+      <label for="order-modelo">Modelo e ano</label>
+      <input id="order-modelo" type="text" placeholder="Ex.: Onix 2019 (opcional)" autocomplete="off">
+    </div>
+    <div class="order-actions">
+      <button type="button" class="btn btn-y" id="order-loc"><svg><use href="#i-pin"/></svg> Enviar minha localização</button>
+      <button type="button" class="btn btn-line" id="order-noloc">Continuar sem localização</button>
+    </div>
+    <p class="order-status" id="order-status" role="status" aria-live="polite"></p>
+    <p class="order-note">Sua localização só é usada para montar a mensagem do WhatsApp. Nada fica salvo no site.</p>
+  </div>
+</div>
 
 <script src="assets/main.js"></script>
 </body>

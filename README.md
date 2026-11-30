@@ -25,6 +25,14 @@ robots.txt          Libera o site para o Google
 Textos para validar com a MBF estão no `index.html`: "Revendedor Moura", "garantia de fábrica",
 aplicações especiais (náutica, nobreak), endereço e horário, Instagram e Facebook (hoje "em breve").
 
+## Pedir bateria com localização
+
+Os botões "Pedir bateria agora" e o botão flutuante do WhatsApp abrem uma janela onde o cliente
+escolhe o tipo de veículo (opcional) e toca em **Enviar minha localização**. O navegador pede
+permissão e o site coloca um link do Google Maps na mensagem do WhatsApp. Se o cliente recusar,
+ele pode continuar sem localização e enviar pelo próprio WhatsApp. A localização só funciona com
+o site em HTTPS (a Vercel já entrega assim). Nada é salvo: o link vai só na mensagem.
+
 ## Ver no computador
 
 Abra o `index.html` com dois cliques no navegador.
