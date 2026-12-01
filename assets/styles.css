@@ -1,17 +1,17 @@
-/* Layout: faixa azul-escura de abertura com bateria "carregando", seções claras de leitura, assinatura "A energia que move" fixa no topo e no rodapé. Paleta única (não muda com o tema). */
+/* Opção 3 (intermediária): base preta e dourada, sóbria como a proposta original, com o azul Moura em faixas e detalhes e selos "Revendedor Moura" ao longo da página. */
 :root{
-  --ink:#06173a;        /* azul quase preto: fundo de força */
-  --navy:#0a2a66;       /* azul Moura profundo */
-  --blue:#1552c4;       /* azul de destaque */
-  --yellow:#ffc20e;     /* amarelo Moura: botões e destaques */
-  --yellow-deep:#e6a800;
-  --paper:#f3f6fb;      /* seções de leitura, neutro levemente azulado */
+  --ink:#0b0d12;        /* preto com leve toque azulado */
+  --navy:#0f2a57;       /* azul Moura profundo, usado em faixas */
+  --blue:#2a63c9;       /* azul Moura de detalhe */
+  --yellow:#e2b23a;     /* dourado puxado para o amarelo Moura */
+  --yellow-deep:#c99a27;
+  --paper:#f3f2ee;      /* areia clara de leitura */
   --card:#ffffff;
-  --text:#0d1b33;
-  --muted:#51607a;
-  --line:#d8e0ee;
-  --on-dark:#eef3ff;
-  --on-dark-muted:#a9b8d6;
+  --text:#14161c;
+  --muted:#5a5f6b;
+  --line:#e1ded6;
+  --on-dark:#f2efe8;
+  --on-dark-muted:#aeb0b8;
   --f-display:"Outfit",system-ui,sans-serif;
   --f-body:"Manrope",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,monospace;
@@ -52,7 +52,7 @@ p{margin:0}
 .btn-b:hover{background:var(--blue)}
 
 /* Header fixo */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(6,23,58,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,194,14,.25)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(11,13,18,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(226,178,58,.25)}
 .top .wrap{display:flex;align-items:center;gap:1.2rem;min-height:74px}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--on-dark);min-width:0}
 .brand-mark{display:flex;gap:4px;flex:none}
@@ -68,7 +68,7 @@ nav.menu a:hover{color:var(--yellow)}
 .top-phone{font-family:var(--f-mono);font-size:.85rem;color:var(--on-dark);white-space:nowrap;display:flex;align-items:center;gap:.45rem}
 .top-phone svg{width:16px;height:16px;color:var(--yellow)}
 .top .btn{padding:.7rem 1rem;min-height:44px;font-size:.74rem}
-.seal-mini{display:flex;align-items:center;gap:.5rem;padding:.35rem .6rem;border:1px dashed rgba(255,194,14,.6);font-family:var(--f-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark);white-space:nowrap}
+.seal-mini{display:flex;align-items:center;gap:.5rem;padding:.35rem .6rem;border:1px dashed rgba(226,178,58,.6);font-family:var(--f-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark);white-space:nowrap}
 .seal-mini span{display:grid;place-items:center;width:28px;height:28px;background:var(--navy);border:1px solid var(--yellow);color:var(--yellow);font-size:.5rem;letter-spacing:0;text-align:center;line-height:1}
 @media (max-width:1060px){nav.menu{display:none}}
 @media (max-width:760px){.top-phone,.seal-mini{display:none}.top .btn{margin-left:auto}}
@@ -76,8 +76,8 @@ nav.menu a:hover{color:var(--yellow)}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;background:
-  radial-gradient(60rem 30rem at 85% 20%,rgba(21,82,196,.45),transparent 60%),
-  radial-gradient(30rem 20rem at 10% 100%,rgba(255,194,14,.12),transparent 70%),
+  radial-gradient(60rem 30rem at 85% 20%,rgba(42,99,201,.28),transparent 60%),
+  radial-gradient(30rem 20rem at 10% 100%,rgba(226,178,58,.12),transparent 70%),
   var(--ink);color:var(--on-dark)}
 .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,#000 30%,transparent);pointer-events:none}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:3rem;align-items:center;padding-block:4.5rem 3.5rem}
@@ -94,7 +94,7 @@ nav.menu a:hover{color:var(--yellow)}
 
 /* Bateria ilustrada */
 .hero-visual{width:100%;justify-self:center}
-.battery{position:relative;aspect-ratio:1.45/1;max-width:100%;border:3px solid var(--on-dark);border-radius:14px;padding:12px;background:rgba(10,42,102,.5)}
+.battery{position:relative;aspect-ratio:1.45/1;max-width:100%;border:3px solid var(--on-dark);border-radius:14px;padding:12px;background:rgba(15,42,87,.45)}
 .battery::before,.battery::after{content:"";position:absolute;top:-18px;width:18%;height:15px;border:3px solid var(--on-dark);border-bottom:none;border-radius:6px 6px 0 0;background:var(--ink)}
 .battery::before{left:12%}.battery::after{right:12%}
 .term{position:absolute;top:-52px;font-family:var(--f-display);font-weight:800;font-size:1.8rem}
@@ -108,13 +108,15 @@ nav.menu a:hover{color:var(--yellow)}
 .visual-caption{margin-top:1.1rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-muted);text-align:center}
 
 /* Faixa Moura */
-.moura-band{background:var(--yellow);color:var(--ink)}
+.moura-band{background:var(--navy);color:var(--on-dark);border-block:1px solid rgba(226,178,58,.35)}
+.moura-band p{color:#fff}
+.moura-band small{color:var(--yellow)}
 .moura-band .wrap{display:flex;align-items:center;gap:1.2rem 2.4rem;padding-block:1.4rem;flex-wrap:wrap}
 .moura-band p{font-family:var(--f-display);font-weight:700;font-size:clamp(1.1rem,2.2vw,1.45rem);flex:1 1 22rem;min-width:0}
 .moura-band small{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 
 /* Selo Moura (espaço para o logo oficial) */
-.seal{display:flex;align-items:center;gap:.9rem;background:var(--navy);color:#fff;padding:.7rem 1.1rem .7rem .7rem;flex:none}
+.seal{display:flex;align-items:center;gap:.9rem;background:var(--ink);color:#fff;padding:.7rem 1.1rem .7rem .7rem;flex:none}
 .seal-slot{width:64px;height:64px;display:grid;place-items:center;border:2px dashed var(--yellow);color:var(--yellow);font-family:var(--f-mono);font-size:.55rem;letter-spacing:.06em;text-align:center;line-height:1.25;text-transform:uppercase}
 .seal-text{display:flex;flex-direction:column;line-height:1.2}
 .seal-text b{font-family:var(--f-display);font-size:1.05rem;letter-spacing:.02em}
@@ -135,7 +137,7 @@ section.block .wrap{padding-block:5.5rem}
 .cat{grid-column:span 2;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .cat:nth-child(-n+2){grid-column:span 3}
 .cat-art{position:relative;height:150px;background:linear-gradient(135deg,var(--navy),var(--ink));display:flex;align-items:center;justify-content:center;overflow:hidden}
-.cat-art::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border:18px solid rgba(255,194,14,.18);border-radius:50%}
+.cat-art::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border:18px solid rgba(226,178,58,.18);border-radius:50%}
 .cat-art svg{width:72px;height:72px;color:var(--yellow);stroke-width:1.4;position:relative;z-index:1}
 .cat-tag{position:absolute;left:1rem;top:1rem;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-muted)}
 .cat-body{padding:1.4rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
@@ -146,13 +148,13 @@ section.block .wrap{padding-block:5.5rem}
 @media (max-width:560px){.cats{grid-template-columns:1fr}.cat:last-child{grid-column:span 1}.cat .btn{align-self:stretch}}
 
 /* Moura destaque */
-.moura{background:var(--navy);color:var(--on-dark);position:relative;overflow:hidden}
-.moura::before{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,194,14,.22),transparent 65%)}
+.moura{background:radial-gradient(50rem 26rem at 0% 0%,rgba(42,99,201,.3),transparent 60%),var(--ink);color:var(--on-dark);position:relative;overflow:hidden;border-top:3px solid var(--blue)}
+.moura::before{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;aspect-ratio:1;background:radial-gradient(circle,rgba(226,178,58,.22),transparent 65%)}
 .moura .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding-block:5.5rem}
 .moura .wrap > *{min-width:0}
 .moura h2{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin:1rem 0 1.2rem}
 .moura p{color:var(--on-dark-muted);max-width:32rem}
-.moura-card{background:var(--ink);border:1px solid rgba(255,194,14,.35);padding:2rem;display:flex;flex-direction:column;gap:1.5rem}
+.moura-card{background:var(--navy);border:1px solid rgba(226,178,58,.35);padding:2rem;display:flex;flex-direction:column;gap:1.5rem}
 .logo-slot{border:2px dashed var(--yellow);min-height:150px;display:grid;place-items:center;text-align:center;padding:1.2rem;gap:.4rem}
 .logo-slot b{font-family:var(--f-display);font-size:1.15rem;color:#fff}
 .logo-slot span{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
@@ -201,7 +203,7 @@ section.block .wrap{padding-block:5.5rem}
 .final .wrap{padding-block:5rem;display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-end;justify-content:space-between}
 .final h2{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:700;max-width:40rem}
 .final .ctas{display:flex;flex-wrap:wrap;gap:1rem}
-footer.site{background:#040f27;color:var(--on-dark-muted);border-top:3px solid var(--yellow);font-size:.92rem}
+footer.site{background:#07080b;color:var(--on-dark-muted);border-top:3px solid var(--yellow);font-size:.92rem}
 footer.site .wrap{padding-block:3rem 6rem;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
 footer.site .wrap > *{min-width:0}
 footer.site h4{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin:0 0 .8rem;font-weight:600}
@@ -213,7 +215,7 @@ footer.site .phone-line{font-family:var(--f-mono);color:var(--on-dark);user-sele
 @media (max-width:760px){footer.site .wrap{grid-template-columns:1fr}}
 
 /* WhatsApp flutuante */
-.fab{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;width:62px;height:62px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,194,14,.22),0 10px 30px rgba(0,0,0,.35);text-decoration:none}
+.fab{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;width:62px;height:62px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(226,178,58,.22),0 10px 30px rgba(0,0,0,.35);text-decoration:none}
 .fab svg{width:28px;height:28px}
 .fab:hover{transform:scale(1.05)}
 
@@ -222,7 +224,7 @@ button.btn{font:inherit;font-family:var(--f-mono);font-weight:600;font-size:.82r
 button.fab{border:none;cursor:pointer}
 .order{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 @media (min-width:640px){.order{align-items:center}}
-.order-backdrop{position:absolute;inset:0;background:rgba(4,15,39,.72)}
+.order-backdrop{position:absolute;inset:0;background:rgba(7,8,11,.75)}
 .order-box{position:relative;width:100%;max-width:460px;max-height:100%;overflow:auto;background:var(--card);color:var(--text);padding:2rem 1.6rem 1.6rem;border-top:6px solid var(--yellow);display:flex;flex-direction:column;gap:1rem;animation:orderIn .2s ease-out}
 @keyframes orderIn{from{transform:translateY(16px);opacity:.4}to{transform:none;opacity:1}}
 .order-box h3{font-size:1.8rem;font-weight:700}
@@ -241,3 +243,17 @@ button.fab{border:none;cursor:pointer}
 .order-status.err{color:#a33a00}
 .order-note{font-size:.8rem;color:var(--muted)}
 .btn[disabled]{opacity:.6;cursor:wait}
+
+/* Selos "Revendedor Moura" espalhados pela página */
+.moura-chip{display:inline-flex;align-items:center;gap:.6rem;padding:.35rem .75rem .35rem .35rem;background:var(--navy);color:#fff;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;white-space:nowrap;border-left:3px solid var(--yellow)}
+.moura-chip .chip-logo{width:30px;height:30px;display:grid;place-items:center;border:1px dashed var(--yellow);color:var(--yellow);font-size:.45rem;letter-spacing:0;line-height:1;text-align:center}
+.moura-chip.has-logo,.moura-chip .chip-logo.has-logo{background:#fff}
+.moura-chip .chip-logo.has-logo img{width:100%;height:100%;object-fit:contain}
+.head .moura-chip{margin-top:1.2rem}
+.cat-art .moura-chip{position:absolute;right:.8rem;top:.8rem;z-index:2;padding:.25rem .55rem .25rem .25rem;font-size:.56rem}
+.cat-art .moura-chip .chip-logo{width:22px;height:22px;font-size:.38rem}
+.quote .moura-chip{margin-top:1.4rem}
+.final .moura-chip{margin-bottom:1rem}
+.foot-chip{margin-top:1rem}
+/* fita azul e dourada como assinatura entre seções */
+.ribbon{height:6px;background:linear-gradient(90deg,var(--yellow) 0 50%,var(--blue) 50% 100%)}
