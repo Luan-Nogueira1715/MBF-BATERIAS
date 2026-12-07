@@ -22,7 +22,7 @@ html,body{margin:0}
 [hidden]{display:none!important}
 img{max-width:100%;display:block}
 .seal-slot img,.logo-slot img,.seal-mini img{width:100%;height:100%;object-fit:contain}
-.has-logo{border-style:solid!important;background:#fff;padding:4px}
+.has-logo{border-style:solid!important;background:#0b0d12;padding:4px}
 .logo-slot.has-logo{padding:1.2rem}
 .logo-slot.has-logo img{max-height:120px}
 *{box-sizing:border-box}
@@ -264,8 +264,20 @@ button.fab{border:none;cursor:pointer}
 .float-layer{position:absolute;inset:0;z-index:0;pointer-events:none}
 .float-logo{position:absolute;display:block;will-change:transform;opacity:var(--o,.08)}
 .float-logo .bob{display:block;animation:bob var(--d,9s) ease-in-out infinite alternate}
-.float-logo img{width:var(--w,120px);height:auto;filter:grayscale(1) brightness(2.2)}
+.float-logo img{width:calc(var(--w,120px)*1.6);height:auto}
 .float-logo .word{display:block;font-family:var(--f-display);font-weight:800;font-size:var(--fs,3rem);letter-spacing:.06em;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--yellow);white-space:nowrap}
 .float-logo:nth-child(3n) .word{-webkit-text-stroke-color:var(--blue)}
 @keyframes bob{from{transform:translateY(-10px) rotate(-4deg)}to{transform:translateY(12px) rotate(3deg)}}
 @media (max-width:640px){.float-logo{--o:.06}.float-logo .word{font-size:calc(var(--fs,3rem)*.7)}}
+
+/* Logo oficial Moura (marca branca + símbolo colorido): sempre sobre fundo escuro */
+.seal-slot.has-logo,.seal-mini span.has-logo,.chip-logo.has-logo{width:auto!important;padding:4px 6px!important;border:none!important;background:transparent!important}
+.seal-slot.has-logo{height:44px}.seal-slot.has-logo img{height:100%;width:auto}
+.seal-mini span.has-logo{height:26px}.seal-mini span.has-logo img{height:100%;width:auto}
+.chip-logo.has-logo{height:26px}.chip-logo.has-logo img{height:100%;width:auto}
+.cat-art .chip-logo.has-logo{height:18px}
+.logo-slot.has-logo{border:1px solid rgba(255,255,255,.12)!important;background:transparent}
+.logo-slot.has-logo img{max-height:90px;width:auto;margin:auto}
+
+nav.menu a{white-space:nowrap}
+@media (max-width:1360px){nav.menu{display:none}.top .seal-mini{margin-left:auto}}

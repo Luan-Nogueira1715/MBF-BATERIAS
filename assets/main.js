@@ -8,7 +8,7 @@ const CONFIG = {
   telefone: "(22) 98135-9635",
   // Logo oficial da Moura: coloque o arquivo em assets/img/ e escreva o caminho aqui.
   // Ex.: "assets/img/moura-logo.png". Deixe vazio ("") para mostrar o espaço reservado.
-  logoMoura: ""
+  logoMoura: "/assets/img/moura-logo.svg"
 };
 
 const msgs = {
@@ -129,7 +129,7 @@ btnLoc.addEventListener("click", () => {
       const size = 0.6 + rnd() * 0.9;
       el.style.left = (4 + ((i / n) * 88) + rnd() * 8).toFixed(1) + "%";
       el.style.top = (6 + rnd() * 78).toFixed(1) + "%";
-      el.style.setProperty("--o", (0.08 + rnd() * 0.08).toFixed(3));
+      el.style.setProperty("--o", (0.10 + rnd() * 0.08).toFixed(3));
       el.style.setProperty("--d", (7 + rnd() * 6).toFixed(1) + "s");
       el.style.setProperty("--fs", (2.2 * size).toFixed(2) + "rem");
       el.style.setProperty("--w", Math.round(110 * size) + "px");

@@ -22,7 +22,7 @@ html,body{margin:0}
 [hidden]{display:none!important}
 img{max-width:100%;display:block}
 .seal-slot img,.logo-slot img,.seal-mini img{width:100%;height:100%;object-fit:contain}
-.has-logo{border-style:solid!important;background:#fff;padding:4px}
+.has-logo{border-style:solid!important;background:#0b0d12;padding:4px}
 .logo-slot.has-logo{padding:1.2rem}
 .logo-slot.has-logo img{max-height:120px}
 *{box-sizing:border-box}
@@ -241,3 +241,15 @@ button.fab{border:none;cursor:pointer}
 .order-status.err{color:#a33a00}
 .order-note{font-size:.8rem;color:var(--muted)}
 .btn[disabled]{opacity:.6;cursor:wait}
+
+/* Logo oficial Moura (marca branca + símbolo colorido): sempre sobre fundo escuro */
+.seal-slot.has-logo,.seal-mini span.has-logo,.chip-logo.has-logo{width:auto!important;padding:4px 6px!important;border:none!important;background:transparent!important}
+.seal-slot.has-logo{height:44px}.seal-slot.has-logo img{height:100%;width:auto}
+.seal-mini span.has-logo{height:26px}.seal-mini span.has-logo img{height:100%;width:auto}
+.chip-logo.has-logo{height:26px}.chip-logo.has-logo img{height:100%;width:auto}
+.cat-art .chip-logo.has-logo{height:18px}
+.logo-slot.has-logo{border:1px solid rgba(255,255,255,.12)!important;background:transparent}
+.logo-slot.has-logo img{max-height:90px;width:auto;margin:auto}
+
+nav.menu a{white-space:nowrap}
+@media (max-width:1360px){nav.menu{display:none}.top .seal-mini{margin-left:auto}}
