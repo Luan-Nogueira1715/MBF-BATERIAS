@@ -281,3 +281,15 @@ button.fab{border:none;cursor:pointer}
 
 nav.menu a{white-space:nowrap}
 @media (max-width:1360px){nav.menu{display:none}.top .seal-mini{margin-left:auto}}
+
+/* Ajustes 07/12: logo pequeno no canto dos cartões e selo do topo mais limpo */
+.cat-art .card-logo{position:absolute;right:1rem;bottom:.9rem;z-index:2;height:16px;display:flex;align-items:center;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-muted);opacity:.9}
+.cat-art .card-logo.has-logo{background:transparent!important;border:none!important;padding:0!important}
+.cat-art .card-logo img{height:16px!important;width:auto!important;max-width:none}
+.top .seal-mini{border:none;padding:0 0 0 1rem;border-left:1px solid rgba(255,255,255,.14);gap:.7rem}
+.top .seal-mini span.has-logo{height:22px;padding:0!important}
+.top .seal-mini span.has-logo img{height:22px!important;width:auto!important}
+.top .seal-mini em{font-style:normal;font-size:.58rem;letter-spacing:.14em;color:var(--on-dark-muted);line-height:1.35}
+.moura-chip{padding:.45rem .8rem .45rem .6rem}
+.moura-chip .chip-logo.has-logo{height:18px!important;padding:0!important}
+.moura-chip .chip-logo.has-logo img{height:18px!important;width:auto!important}
