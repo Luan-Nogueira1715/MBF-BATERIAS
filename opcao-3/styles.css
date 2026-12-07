@@ -257,3 +257,15 @@ button.fab{border:none;cursor:pointer}
 .foot-chip{margin-top:1rem}
 /* fita azul e dourada como assinatura entre seções */
 .ribbon{height:6px;background:linear-gradient(90deg,var(--yellow) 0 50%,var(--blue) 50% 100%)}
+
+/* Logos Moura flutuando no fundo preto (parallax na rolagem) */
+[data-float-logos]{position:relative;overflow:hidden;isolation:isolate}
+[data-float-logos] > .wrap{position:relative;z-index:1}
+.float-layer{position:absolute;inset:0;z-index:0;pointer-events:none}
+.float-logo{position:absolute;display:block;will-change:transform;opacity:var(--o,.08)}
+.float-logo .bob{display:block;animation:bob var(--d,9s) ease-in-out infinite alternate}
+.float-logo img{width:var(--w,120px);height:auto;filter:grayscale(1) brightness(2.2)}
+.float-logo .word{display:block;font-family:var(--f-display);font-weight:800;font-size:var(--fs,3rem);letter-spacing:.06em;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--yellow);white-space:nowrap}
+.float-logo:nth-child(3n) .word{-webkit-text-stroke-color:var(--blue)}
+@keyframes bob{from{transform:translateY(-10px) rotate(-4deg)}to{transform:translateY(12px) rotate(3deg)}}
+@media (max-width:640px){.float-logo{--o:.06}.float-logo .word{font-size:calc(var(--fs,3rem)*.7)}}

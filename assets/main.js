@@ -108,3 +108,62 @@ btnLoc.addEventListener("click", () => {
     { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
   );
 });
+
+/* ---------- Logos Moura flutuando no fundo (só onde houver data-float-logos) ---------- */
+(function () {
+  const sections = document.querySelectorAll("[data-float-logos]");
+  if (!sections.length) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // posições "aleatórias" fixas, para o layout não mudar a cada visita
+  let seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const items = [];
+  sections.forEach(sec => {
+    const n = parseInt(sec.dataset.floatLogos, 10) || 5;
+    const layer = document.createElement("div");
+    layer.className = "float-layer";
+    layer.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement("span");
+      el.className = "float-logo";
+      const size = 0.6 + rnd() * 0.9;
+      el.style.left = (4 + ((i / n) * 88) + rnd() * 8).toFixed(1) + "%";
+      el.style.top = (6 + rnd() * 78).toFixed(1) + "%";
+      el.style.setProperty("--o", (0.08 + rnd() * 0.08).toFixed(3));
+      el.style.setProperty("--d", (7 + rnd() * 6).toFixed(1) + "s");
+      el.style.setProperty("--fs", (2.2 * size).toFixed(2) + "rem");
+      el.style.setProperty("--w", Math.round(110 * size) + "px");
+      const bob = document.createElement("span");
+      bob.className = "bob";
+      bob.style.animationDelay = (-rnd() * 8).toFixed(1) + "s";
+      if (CONFIG.logoMoura) {
+        const img = document.createElement("img");
+        img.src = CONFIG.logoMoura; img.alt = "";
+        bob.appendChild(img);
+      } else {
+        const w = document.createElement("span");
+        w.className = "word"; w.textContent = "MOURA";
+        bob.appendChild(w);
+      }
+      el.appendChild(bob);
+      layer.appendChild(el);
+      items.push({ el, sec, speed: (rnd() * 0.5 + 0.15) * (i % 2 ? 1 : -1) });
+    }
+    sec.prepend(layer);
+  });
+  if (reduce) return;
+  let ticking = false;
+  function update() {
+    const vh = window.innerHeight;
+    items.forEach(it => {
+      const r = it.sec.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const off = (r.top + r.height / 2 - vh / 2) * it.speed;
+      it.el.style.transform = "translate3d(0," + off.toFixed(1) + "px,0)";
+    });
+    ticking = false;
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
