@@ -17,8 +17,8 @@ robots.txt          Libera o site para o Google
 
 ## Antes de publicar (edite `assets/main.js`, bloco CONFIG)
 
-1. **WhatsApp**: já configurado com `whatsapp: "5522981359635"` (só dígitos, com 55 + DDD). Troque aqui se mudar.
-2. **Telefone escrito**: já configurado com `telefone: "(22) 98135-9635"`.
+1. **WhatsApp**: já configurado com `whatsapp: "5521999881390"` (só dígitos, com 55 + DDD). Troque aqui se mudar.
+2. **Telefone escrito**: já configurado com `telefone: "(21) 99988-1390"`.
 3. **Logo Moura**: salve o arquivo oficial em `assets/img/moura-logo.png` (ou .svg) e preencha
    `logoMoura: "assets/img/moura-logo.png"`. Os três selos "Revendedor Moura" passam a mostrar o logo.
 

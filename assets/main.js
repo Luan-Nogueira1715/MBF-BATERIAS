@@ -3,9 +3,9 @@
    ========================================================= */
 const CONFIG = {
   // Número do WhatsApp: só dígitos, com 55 + DDD + número
-  whatsapp: "5522981359635",
+  whatsapp: "5521999881390",
   // Como o telefone aparece escrito no site
-  telefone: "(22) 98135-9635",
+  telefone: "(21) 99988-1390",
   // Logo oficial da Moura: coloque o arquivo em assets/img/ e escreva o caminho aqui.
   // Ex.: "assets/img/moura-logo.png". Deixe vazio ("") para mostrar o espaço reservado.
   logoMoura: "/assets/img/moura-logo.svg"
