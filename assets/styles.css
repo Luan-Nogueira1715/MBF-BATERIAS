@@ -133,7 +133,6 @@ section.block .wrap{padding-block:5.5rem}
 /* Soluções */
 .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem}
 .cat{grid-column:span 2;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
-.cat:nth-child(-n+2){grid-column:span 3}
 .cat-art{position:relative;height:150px;background:linear-gradient(135deg,var(--navy),var(--ink));display:flex;align-items:center;justify-content:center;overflow:hidden}
 .cat-art::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border:18px solid rgba(255,194,14,.18);border-radius:50%}
 .cat-art svg{width:72px;height:72px;color:var(--yellow);stroke-width:1.4;position:relative;z-index:1}
@@ -142,8 +141,8 @@ section.block .wrap{padding-block:5.5rem}
 .cat h3{font-size:1.3rem;font-weight:700}
 .cat p{color:var(--muted);font-size:.95rem;flex:1}
 .cat .btn{align-self:flex-start;padding:.8rem 1.1rem;min-height:46px;font-size:.72rem}
-@media (max-width:900px){.cats{grid-template-columns:1fr 1fr}.cat,.cat:nth-child(-n+2){grid-column:span 1}.cat:last-child{grid-column:span 2}}
-@media (max-width:560px){.cats{grid-template-columns:1fr}.cat:last-child{grid-column:span 1}.cat .btn{align-self:stretch}}
+@media (max-width:900px){.cats{grid-template-columns:1fr 1fr}.cat{grid-column:span 1}}
+@media (max-width:560px){.cats{grid-template-columns:1fr}.cat .btn{align-self:stretch}}
 
 /* Moura destaque */
 .moura{background:var(--navy);color:var(--on-dark);position:relative;overflow:hidden}
