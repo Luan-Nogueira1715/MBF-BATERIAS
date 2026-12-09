@@ -71,6 +71,7 @@ function orderText(mapLink) {
   return t;
 }
 function goWhatsApp(text) {
+  trackWa(text.includes("Minha localização") ? "pedido com localização" : "pedido sem localização");
   const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
   const w = window.open(url, "_blank");
   if (w) w.opener = null; else window.location.href = url;
@@ -167,3 +168,13 @@ btnLoc.addEventListener("click", () => {
   window.addEventListener("resize", update);
   update();
 })();
+
+/* ---------- Contagem de cliques no WhatsApp (Vercel Web Analytics) ---------- */
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+function trackWa(origem) {
+  try { window.va("event", { name: "WhatsApp", data: { origem: origem, pagina: location.pathname } }); } catch (e) {}
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest(".js-wa");
+  if (a) trackWa(a.dataset.msg === "cat" ? "categoria: " + a.dataset.cat : a.dataset.msg);
+});

@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /opcao-3
+
+Sitemap: https://mbf-baterias.vercel.app/sitemap.xml

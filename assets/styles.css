@@ -263,3 +263,17 @@ nav.menu a{white-space:nowrap}
 .top .seal-mini em{font-style:normal;font-size:.58rem;letter-spacing:.14em;color:var(--on-dark-muted);line-height:1.35}
 .moura-chip .chip-logo.has-logo{height:18px!important;padding:0!important}
 .moura-chip .chip-logo.has-logo img{height:18px!important;width:auto!important}
+
+/* Dúvidas frequentes */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.faq-item{background:var(--card);border:1px solid var(--line);padding:0}
+.faq-item summary{cursor:pointer;list-style:none;padding:1.2rem 3rem 1.2rem 1.3rem;font-family:var(--f-display);font-weight:600;font-size:1.08rem;position:relative;min-height:48px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--blue);font-weight:400}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item[open]{border-color:var(--yellow)}
+.faq-item p{padding:0 1.3rem 1.3rem;color:var(--muted)}
+.faq-item summary:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+@media (max-width:760px){.faq{grid-template-columns:1fr}}
+/* Mobile: textos e toques mais confortáveis */
+@media (max-width:560px){body{font-size:16.5px}.hero-lead{font-size:1.05rem}.fab{width:58px;height:58px}}
